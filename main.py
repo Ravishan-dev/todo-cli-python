@@ -27,14 +27,12 @@ def delete_task(tasks):
                 number = int(number)
                 if number <= 0 or number > len(tasks):
                     print("Invalid Number")
-                else:
-                    break
+                    continue
+                tasks.pop(number - 1)
+                print("Task Deleted")
+                return
             except:
                 print("Invalid Number")
-
-        tasks.pop(number - 1)
-        print("Task Deleted")
-        break
 
 def display_tasks(tasks):
     if len(tasks) <= 0:
@@ -55,6 +53,10 @@ def search(tasks):
 
     display_tasks(result)
 
+def save_task():
+    with open("task.json", "w") as f:
+        json.dump({"task" : tasks},f)
+
 name = input("What is Your Name ")
 print("Hello",name,"Welcome to the to-do app")
 
@@ -73,11 +75,10 @@ while True:
         display_tasks(tasks)
     elif option == "delete":
         delete_task(tasks)
+        save_task()
     elif option == "search":
         search(tasks)
     else:
         continue
 
-
-with open("task.json", "w") as f:
-    json.dump({"task" : tasks},f)
+save_task()
