@@ -1,15 +1,15 @@
+import json
+
 def add_task():
     while True:
-        name = input("Enter Tittle For Task : ")
+        name = input("Enter Tittle : ")
         description = input("Enter Description : ")
         date = input("Enter Due Date : ")
-        save = input("Do You wanna Continue? (y/n) : ").lower()
+        save = input("Do you wanna Continue (y/n) ").lower()
 
         if save == "y":
-           task = {"name" : name, "description" : description, "date" : date, "status" : "pending"}
-           tasks.append(task)
-           print("Task Added")
-           break
+            task = {"name": name, "description" : description, "date" : date}
+            return task
         else:
             break
 
@@ -19,7 +19,9 @@ def delete_task(tasks):
             print("You Don't have task to delete")
             break
         else:
+            print("")
             display_tasks(tasks)
+            print("")
             number = input("Please Select a Number of a task to Delete : ")
             try:
                 number = int(number)
@@ -39,10 +41,7 @@ def display_tasks(tasks):
         print("You Don't have Task To Display")
     else:
         for i , task in enumerate(tasks):
-            print(1 + 1, "--", task["name"],"|",task["date"])
-
-name = input("What is Your Name ")
-print("Hello",name,"Welcome to the to-do app")
+            print(i + 1, "--", task["name"],"|",task["date"])
 
 def search(tasks):
     search_name = input("Search Through a name : ")
@@ -56,15 +55,20 @@ def search(tasks):
 
     display_tasks(result)
 
-tasks = []
+name = input("What is Your Name ")
+print("Hello",name,"Welcome to the to-do app")
+
+with open("task.json", "r") as f:
+    tasks = json.load(f)["task"]
 
 while True:
     print("You Have",len(tasks)," Task To Complete \n" )
-    option = input("Please Select one of these to continue add/view/delete or Q to Quit : ").lower()
+    option = input("Please Select one of these to continue add/view/delete/search/save or Q to Quit : ").lower()
     if option == "q":
         break
     elif option == "add":
-        add_task()
+        task = add_task()
+        tasks.append(task)
     elif option == "view":
         display_tasks(tasks)
     elif option == "delete":
@@ -73,3 +77,7 @@ while True:
         search(tasks)
     else:
         continue
+
+
+with open("task.json", "w") as f:
+    json.dump({"task" : tasks},f)
