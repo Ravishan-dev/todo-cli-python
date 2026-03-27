@@ -44,6 +44,18 @@ def display_tasks(tasks):
 name = input("What is Your Name ")
 print("Hello",name,"Welcome to the to-do app")
 
+def search(tasks):
+    search_name = input("Search Through a name : ")
+    result = []
+
+    for task in tasks:
+        name = task["name"]
+        if search_name in name:
+            result.append(task)
+            print("\n")
+
+    display_tasks(result)
+
 tasks = []
 
 while True:
@@ -57,5 +69,7 @@ while True:
         display_tasks(tasks)
     elif option == "delete":
         delete_task(tasks)
+    elif option == "search":
+        search(tasks)
     else:
         continue
